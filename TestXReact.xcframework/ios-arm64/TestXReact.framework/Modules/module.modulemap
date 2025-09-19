@@ -1,0 +1,6 @@
+framework module TestXReact {
+  umbrella header "TestXReact.h"
+  export *
+
+  module * { export * }
+}

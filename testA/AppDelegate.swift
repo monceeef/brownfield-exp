@@ -6,14 +6,28 @@
 //
 
 import UIKit
+import TestXReact
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
-
+    var window: UIWindow?
 
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
+               ReactNativeBrownfield.shared.bundle = ReactNativeBundle
+               ReactNativeBrownfield.shared.startReactNative(onBundleLoaded: {
+                   print("React Native bundle loaded")
+               }, launchOptions: launchOptions)
+
+               // Add `window` property required by React Native
+               window = UIWindow(frame: UIScreen.main.bounds)
+
+               // Create VC that calls your module by name
+               let reactNativeVC = ReactNativeViewController(moduleName: "TestX")
+
+               // Display the view as full window or anyhow you need
+               window?.rootViewController = reactNativeVC
+               window?.makeKeyAndVisible()
         return true
     }
 
